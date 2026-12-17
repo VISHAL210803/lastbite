@@ -163,6 +163,102 @@ export function renderQr(order) {
 }
 
 /**
+ * @param {import('./store.js').Business[]} businesses
+ * @param {Partial<import('./store.js').ListingFormValues>} [values]
+ * @param {import('./store.js').ListingErrors} [errors]
+ * @returns {string}
+ */
+export function renderBusinessForm(businesses, values = {}, errors = {}) {
+  const safeValues = values ?? {};
+  const safeErrors = errors ?? {};
+  const selectedBusinessId = safeValues.businessId ?? '';
+  const hasSelectedBusiness = businesses.some(
+    (business) => String(business.id) === String(selectedBusinessId),
+  );
+  const placeholderSelected = hasSelectedBusiness ? '' : ' selected';
+
+  const errorAttributes = (name) =>
+    safeErrors[name]
+      ? ` aria-invalid="true" aria-describedby="error-${name}"`
+      : '';
+  const errorMessage = (name) =>
+    safeErrors[name]
+      ? `<p class="field-error" id="error-${name}">${escapeHtml(safeErrors[name])}</p>`
+      : '';
+  const fieldValue = (name) => escapeHtml(safeValues[name] ?? '');
+
+  const businessOptions = businesses
+    .map((business) => {
+      const selected =
+        String(business.id) === String(selectedBusinessId) ? ' selected' : '';
+      return `<option value="${escapeHtml(business.id)}"${selected}>${escapeHtml(business.name)}</option>`;
+    })
+    .join('');
+
+  return `
+    <section class="screen">
+      <h1 class="screen-title" tabindex="-1">List surplus food</h1>
+      <form id="listing-form" class="business-form" novalidate>
+        <div class="form-field">
+          <label for="businessId">Business</label>
+          <select id="businessId" name="businessId"${errorAttributes('businessId')}>
+            <option value=""${placeholderSelected}>Choose a business</option>
+            ${businessOptions}
+          </select>
+          ${errorMessage('businessId')}
+        </div>
+        <div class="form-field">
+          <label for="itemName">Item name</label>
+          <input
+            type="text"
+            id="itemName"
+            name="itemName"
+            maxlength="120"
+            value="${fieldValue('itemName')}"${errorAttributes('itemName')}
+          />
+          ${errorMessage('itemName')}
+        </div>
+        <div class="form-field">
+          <label for="originalPrice">Original price (RM)</label>
+          <input
+            type="text"
+            id="originalPrice"
+            name="originalPrice"
+            inputmode="decimal"
+            autocomplete="off"
+            value="${fieldValue('originalPrice')}"${errorAttributes('originalPrice')}
+          />
+          ${errorMessage('originalPrice')}
+        </div>
+        <div class="form-field">
+          <label for="price">Selling price (RM)</label>
+          <input
+            type="text"
+            id="price"
+            name="price"
+            inputmode="decimal"
+            autocomplete="off"
+            value="${fieldValue('price')}"${errorAttributes('price')}
+          />
+          ${errorMessage('price')}
+        </div>
+        <div class="form-field">
+          <label for="collectBefore">Expiry time</label>
+          <input
+            type="time"
+            id="collectBefore"
+            name="collectBefore"
+            value="${fieldValue('collectBefore')}"${errorAttributes('collectBefore')}
+          />
+          ${errorMessage('collectBefore')}
+        </div>
+        <button type="submit" class="primary-button">Publish</button>
+      </form>
+    </section>
+  `;
+}
+
+/**
  * @param {string} message
  * @returns {string}
  */

@@ -1,6 +1,7 @@
 import { createStore, loadSeedData } from './store.js';
 import {
   renderBrowse,
+  renderBusinessForm,
   renderItem,
   renderLoadError,
   renderPay,
@@ -125,6 +126,13 @@ function goTo(screen, patch = {}) {
     case 'qr':
       html = renderQr(store.getOrder(state.orderCode));
       break;
+    case 'business':
+      html = renderBusinessForm(
+        store.getBusinesses(),
+        state.formValues,
+        state.formErrors,
+      );
+      break;
     default:
       state.screen = 'browse';
       html = renderBrowse(store.getListings(), state.browseNotice);
@@ -153,7 +161,14 @@ function handleAction(action, target) {
         listingId: null,
         payError: '',
         browseNotice: '',
+        formValues: {},
+        formErrors: {},
       });
+      break;
+    case 'show-business':
+      if (state.screen !== 'business') {
+        goTo('business', { formValues: {}, formErrors: {} });
+      }
       break;
     case 'open-item': {
       const listing = store.getListing(target.dataset.id);
@@ -195,6 +210,44 @@ if (appRoot) {
       event.target instanceof Element ? event.target.closest('[data-action]') : null;
     if (!target) return;
     handleAction(target.dataset.action, target);
+  });
+}
+
+if (screenRoot) {
+  screenRoot.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || form.id !== 'listing-form') return;
+    event.preventDefault();
+    if (!store) return;
+
+    const formData = new FormData(form);
+    const readValue = (name) => {
+      const value = formData.get(name);
+      return typeof value === 'string' ? value : '';
+    };
+    const values = {
+      businessId: readValue('businessId'),
+      itemName: readValue('itemName'),
+      originalPrice: readValue('originalPrice'),
+      price: readValue('price'),
+      collectBefore: readValue('collectBefore'),
+    };
+
+    const result = store.publishListing(values);
+    if (!result.ok) {
+      goTo('business', { formValues: values, formErrors: result.errors });
+      const firstInvalid = screenRoot.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    goTo('browse', {
+      listingId: null,
+      payError: '',
+      browseNotice: '',
+      formValues: {},
+      formErrors: {},
+    });
   });
 }
 
