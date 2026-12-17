@@ -113,10 +113,25 @@ async function waitForActiveServiceWorker(page) {
       setTimeout(() => reject(new Error('Service worker did not become ready')), 5000);
     });
     const registration = await Promise.race([navigator.serviceWorker.ready, timeout]);
+    const activeWorker = registration.active;
+    if (activeWorker && activeWorker.state !== 'activated') {
+      await new Promise((resolve, reject) => {
+        const activationTimeout = setTimeout(
+          () => reject(new Error('Service worker did not become activated')),
+          5000,
+        );
+        activeWorker.addEventListener('statechange', () => {
+          if (activeWorker.state === 'activated') {
+            clearTimeout(activationTimeout);
+            resolve();
+          }
+        });
+      });
+    }
     return {
       scope: registration.scope,
-      scriptURL: registration.active?.scriptURL ?? '',
-      state: registration.active?.state ?? '',
+      scriptURL: activeWorker?.scriptURL ?? '',
+      state: activeWorker?.state ?? '',
     };
   });
 }

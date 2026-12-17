@@ -18,10 +18,20 @@ const SEED_LISTING_IMAGES = {
 const KEYWORD_IMAGE_PRIORITY = [
   ['nasi lemak', 'nasi-lemak-ayam.jpg'],
   ['nasi campur', 'nasi-campur.jpg'],
+  ['nasi goreng', 'nasi-campur.jpg'],
   ['mee', 'mee-goreng.jpg'],
+  ['noodle', 'mee-goreng.jpg'],
+  ['ramen', 'mee-goreng.jpg'],
+  ['udon', 'mee-goreng.jpg'],
   ['aglio', 'aglio-olio-pasta.jpg'],
   ['pasta', 'aglio-olio-pasta.jpg'],
+  ['spaghetti', 'aglio-olio-pasta.jpg'],
   ['sandwich', 'chicken-pesto-sandwich.jpg'],
+  ['chicken chop', 'nasi-lemak-ayam.jpg'],
+  ['fried chicken', 'nasi-lemak-ayam.jpg'],
+  ['chicken rice', 'nasi-lemak-ayam.jpg'],
+  ['fried rice', 'nasi-campur.jpg'],
+  ['chicken', 'nasi-lemak-ayam.jpg'],
   ['cake', 'slice-of-cake.jpg'],
   ['kuih', 'assorted-kuih.jpg'],
   ['bun', 'cream-cheese-buns.jpg'],
@@ -30,12 +40,6 @@ const KEYWORD_IMAGE_PRIORITY = [
   ['bread', 'assorted-bread-box.jpg'],
   ['set meal', 'student-set-meal.jpg'],
 ];
-
-const BUSINESS_TYPE_IMAGES = {
-  Bakery: 'pastry-box.jpg',
-  Cafe: 'slice-of-cake.jpg',
-  Restaurant: 'nasi-campur.jpg',
-};
 
 const FALLBACK_IMAGE = 'assorted-bread-box.jpg';
 
@@ -48,27 +52,22 @@ function normalizeBasePath(basePath) {
 
 /**
  * Resolve a listing to its local thumbnail asset.
- * @param {Pick<import('./app/store.js').ListingView, 'id' | 'itemName' | 'businessType'>} listing
+ * Seed IDs take precedence, then custom-name keywords. Unmatched names use the
+ * neutral bread-box fallback rather than a potentially unrelated category photo.
+ * @param {Pick<import('./app/store.js').ListingView, 'id' | 'itemName'>} listing
  * @param {string} [basePath]
  * @returns {{ src: string, width: number, height: number }}
  */
 export function getListingImage(listing, basePath = '/') {
   const id = typeof listing?.id === 'string' ? listing.id : '';
   const itemName = typeof listing?.itemName === 'string' ? listing.itemName.toLowerCase() : '';
-  const businessType = typeof listing?.businessType === 'string' ? listing.businessType : '';
 
   let file;
   if (Object.prototype.hasOwnProperty.call(SEED_LISTING_IMAGES, id)) {
     file = SEED_LISTING_IMAGES[id];
   } else {
     const keywordMatch = KEYWORD_IMAGE_PRIORITY.find(([keyword]) => itemName.includes(keyword));
-    if (keywordMatch) {
-      file = keywordMatch[1];
-    } else if (Object.prototype.hasOwnProperty.call(BUSINESS_TYPE_IMAGES, businessType)) {
-      file = BUSINESS_TYPE_IMAGES[businessType];
-    } else {
-      file = FALLBACK_IMAGE;
-    }
+    file = keywordMatch ? keywordMatch[1] : FALLBACK_IMAGE;
   }
 
   return {

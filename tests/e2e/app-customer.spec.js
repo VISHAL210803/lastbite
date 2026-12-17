@@ -46,6 +46,16 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('shows the splash, then browse with the supplied seed listings', async ({ page }) => {
+  await page.addInitScript(() => {
+    const originalSetTimeout = window.setTimeout;
+    window.setTimeout = function (callback, delay, ...args) {
+      if (delay === 1200) {
+        window.__finishSplash = () => callback(...args);
+        return 0;
+      }
+      return originalSetTimeout(callback, delay, ...args);
+    };
+  });
   await page.goto('/app/');
 
   await expect(page.locator('.app-bar').getByText('LastBite', { exact: true })).toBeVisible();
@@ -54,6 +64,7 @@ test('shows the splash, then browse with the supplied seed listings', async ({ p
   await expect(page.locator('.prototype-badge')).toHaveText('Prototype');
   await expect(page.locator('#role-switch')).toBeHidden();
 
+  await page.evaluate(() => window.__finishSplash());
   await waitForBrowse(page);
 
   await expect(page.getByText('Near MSU Shah Alam')).toBeVisible();

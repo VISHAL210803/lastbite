@@ -122,23 +122,42 @@ test('keyword matching is case-insensitive and follows the approved priority', (
   }
 });
 
-test('falls back by business type and then to the bread box image', () => {
-  const fallbacks = [
-    ['Bakery', 'pastry-box.jpg'],
-    ['Cafe', 'slice-of-cake.jpg'],
-    ['Restaurant', 'nasi-campur.jpg'],
+test('maps Chicken Chop Set and common custom food names to appropriate local photos', () => {
+  const cases = [
+    ['Chicken Chop Set', 'Cafe', 'nasi-lemak-ayam.jpg'],
+    ['Chicken Chop', 'Restaurant', 'nasi-lemak-ayam.jpg'],
+    ['Fried Chicken', 'Cafe', 'nasi-lemak-ayam.jpg'],
+    ['Chicken Rice', 'Cafe', 'nasi-lemak-ayam.jpg'],
+    ['Fried Rice', 'Cafe', 'nasi-campur.jpg'],
+    ['Noodles', 'Cafe', 'mee-goreng.jpg'],
+    ['Chicken Pesto Sandwich', 'Cafe', 'chicken-pesto-sandwich.jpg'],
+    ['Slice of Cake', 'Restaurant', 'slice-of-cake.jpg'],
+    ['Croissant box', 'Restaurant', 'pastry-box.jpg'],
   ];
 
-  for (const [businessType, file] of fallbacks) {
+  for (const [itemName, businessType, file] of cases) {
     assert.deepEqual(
-      getListingImage({ id: 'custom-fallback', itemName: 'Mystery box', businessType }),
+      getListingImage({ id: 'custom-food', itemName, businessType }),
       expectedResult(file),
+      `${itemName} (${businessType})`,
+    );
+  }
+});
+
+test('uses the neutral bread-box fallback for unknown names without unrelated category fallbacks', () => {
+  for (const businessType of ['Bakery', 'Cafe', 'Restaurant', 'Food truck']) {
+    assert.deepEqual(
+      getListingImage({ id: 'custom-unknown', itemName: 'Mystery box', businessType }),
+      expectedResult('assorted-bread-box.jpg'),
       businessType,
     );
   }
 
-  assert.deepEqual(
-    getListingImage({ id: 'custom-unknown', itemName: 'Mystery box', businessType: 'Food truck' }),
-    expectedResult('assorted-bread-box.jpg'),
-  );
+  const savouryUnknown = getListingImage({
+    id: 'custom-savoury',
+    itemName: 'Grilled Fish',
+    businessType: 'Cafe',
+  });
+  assert.equal(savouryUnknown.src, '/images/listings/assorted-bread-box.jpg');
+  assert.notEqual(savouryUnknown.src, '/images/listings/slice-of-cake.jpg');
 });

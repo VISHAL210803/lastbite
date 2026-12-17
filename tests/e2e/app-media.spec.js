@@ -166,6 +166,76 @@ test('shows mapped photos for newly published listings across customer screens',
   expect(pageErrors).toEqual([]);
 });
 
+test('maps Chicken Chop Set to a savoury chicken meal consistently in app and website', async ({
+  context,
+}) => {
+  const appPage = await context.newPage();
+  const sitePage = await context.newPage();
+  await appPage.setViewportSize({ width: 390, height: 844 });
+  await sitePage.setViewportSize({ width: 390, height: 844 });
+  const appErrors = [];
+  const siteErrors = [];
+  appPage.on('pageerror', (error) => appErrors.push(error.message));
+  sitePage.on('pageerror', (error) => siteErrors.push(error.message));
+
+  await openAppAndWaitForBrowse(appPage);
+  await appPage.locator('#role-switch').getByRole('button', { name: 'Business' }).click();
+  await expect(appPage.getByRole('heading', { name: 'List surplus food' })).toBeVisible();
+  await appPage
+    .getByLabel('Business', { exact: true })
+    .selectOption({ label: 'Kedai Kopi Senja' });
+  await appPage.getByLabel('Item name', { exact: true }).fill('Chicken Chop Set');
+  await appPage.getByLabel('Original price (RM)', { exact: true }).fill('14.00');
+  await appPage.getByLabel('Selling price (RM)', { exact: true }).fill('8.00');
+  await appPage.getByLabel('Expiry time', { exact: true }).fill('20:30');
+  await appPage.getByRole('button', { name: 'Publish' }).click();
+  await expect(appPage.getByRole('heading', { name: 'Browse' })).toBeVisible();
+
+  const firstCard = appPage.locator(CARD_SELECTOR).first();
+  const cardImage = firstCard.locator('img');
+  await expect(cardImage).toHaveAttribute('src', '/images/listings/nasi-lemak-ayam.jpg');
+  await expect(cardImage).toHaveAttribute('alt', 'Chicken Chop Set from Kedai Kopi Senja');
+  await expectLoadedImage(cardImage);
+
+  await firstCard.click();
+  await expect(appPage.getByRole('heading', { name: 'Chicken Chop Set' })).toBeVisible();
+  const itemPhoto = appPage.locator('.item-photo');
+  await expect(itemPhoto).toHaveAttribute('src', '/images/listings/nasi-lemak-ayam.jpg');
+  await expectLoadedImage(itemPhoto);
+
+  await appPage.getByRole('button', { name: 'Place order' }).click();
+  await expect(appPage.locator('.pay-thumb')).toHaveAttribute(
+    'src',
+    '/images/listings/nasi-lemak-ayam.jpg',
+  );
+  await appPage.getByRole('button', { name: 'Pay now' }).click();
+  await expect(appPage.locator('.qr-thumb')).toHaveAttribute(
+    'src',
+    '/images/listings/nasi-lemak-ayam.jpg',
+  );
+
+  await sitePage.goto('/');
+  await expect(sitePage.locator('#marketplace-preview')).toHaveAttribute('data-state', 'ready');
+  const firstSiteCard = sitePage.locator('#marketplace-list [data-testid="listing-card"]').first();
+  await expect(firstSiteCard).toContainText('Chicken Chop Set');
+  await expect(firstSiteCard.locator('img')).toHaveAttribute(
+    'src',
+    '/images/listings/nasi-lemak-ayam.jpg',
+  );
+  await expect(sitePage.locator('[data-testid="hero-listing-card"] img')).toHaveAttribute(
+    'src',
+    '/images/listings/nasi-lemak-ayam.jpg',
+  );
+  await expect
+    .poll(() =>
+      firstSiteCard.locator('img').evaluate((image) => image.complete && image.naturalWidth > 0),
+    )
+    .toBe(true);
+
+  expect(appErrors).toEqual([]);
+  expect(siteErrors).toEqual([]);
+});
+
 test('falls back to a local image when a listing photo fails to load', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
