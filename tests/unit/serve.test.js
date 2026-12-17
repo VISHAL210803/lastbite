@@ -81,6 +81,13 @@ test('GET /app/ serves the app index.html', async () => {
   assert.equal(res.body, '<!doctype html><title>app</title>APP_INDEX');
 });
 
+test('GET /app/ with a query string serves the app index.html', async () => {
+  const res = await request('/app/?listing=l1');
+  assert.equal(res.status, 200);
+  assert.match(res.headers['content-type'], /^text\/html/);
+  assert.match(res.body, /<title>app<\/title>/);
+});
+
 test('GET /data/sample.json serves JSON', async () => {
   const res = await request('/data/sample.json');
   assert.equal(res.status, 200);
