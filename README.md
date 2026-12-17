@@ -17,6 +17,20 @@ Open:
 
 Set the `PORT` environment variable to use a different port. Load both interfaces through the local server on the same origin; do not open the HTML files with `file://`.
 
+All runtime links are relative, so the same files work at the domain root or under a subpath. To preview the GitHub Pages project path locally, set `BASE_PATH`:
+
+```bash
+BASE_PATH=/lastbite/ npm run dev
+```
+
+In PowerShell:
+
+```powershell
+$env:BASE_PATH='/lastbite/'; npm run dev
+```
+
+Then open <http://127.0.0.1:4173/lastbite/> and <http://127.0.0.1:4173/lastbite/app/>. Without `BASE_PATH`, the default local URLs remain <http://127.0.0.1:4173/> and <http://127.0.0.1:4173/app/>.
+
 `npm install` is needed only for tests and asset preparation. The committed local fonts, QR library, photographs and zero-dependency Node server run without installing runtime packages.
 
 ## URLs and deep links
@@ -30,11 +44,17 @@ The app has six views: C1 Splash, C2 Browse, C3 Item details, C4 Pay, C5 Collect
 
 ## Customer app PWA
 
-The customer app at `/app/` is installable as a Progressive Web App when served from `http://127.0.0.1:4173/app/` in a supported browser. Its manifest is `/app/manifest.webmanifest`, its icons are local under `app/icons/`, and its service worker at `/app/sw.js` is scoped to `/app/` only.
+The customer app is installable as a Progressive Web App when served from its app directory in a supported browser. Its manifest is `app/manifest.webmanifest`, its icons are local under `app/icons/`, and its service worker at `app/sw.js` is scoped to the app directory only. Manifest URLs and service-worker cache/navigation paths resolve relative to the app directory and site root, so they work at both `/app/` and `/lastbite/app/`.
 
-After one successful online visit, the app shell, local fonts, styles, scripts, QR library, seed JSON, icons and 11 listing photos are cached for offline use. The customer flow (Browse → Item details → Pay → Collection QR) works offline, and the Business tab continues to use the same local store; custom listings and orders remain limited to `localStorage` for that browser profile. The website at `/` is not controlled by the app service worker and still needs the local server.
+After one successful online visit, the app shell, local fonts, styles, scripts, QR library, seed JSON, icons and 11 listing photos are cached for offline use. The customer flow (Browse → Item details → Pay → Collection QR) works offline, and the Business tab continues to use the same local store; custom listings and orders remain limited to `localStorage` for that browser profile. The website is not controlled by the app service worker and still needs the local server or static host.
 
 To clear the cached app shell, clear site data or unregister the service worker in browser developer tools; the next online visit rebuilds the cache. When cached app assets change, bump `CACHE_NAME` in `app/sw.js`.
+
+## GitHub Pages deployment
+
+The project is static with no build step. Publish the repository root from the chosen branch through GitHub Pages; for a repository named `lastbite`, GitHub serves it at `https://<username>.github.io/lastbite/`. The website then lives at `/lastbite/`, the app at `/lastbite/app/`, and deep links at `/lastbite/app/index.html?listing=<id>`. Local default serving at `http://127.0.0.1:4173/` remains unchanged.
+
+Deployment still requires pushing the repository to GitHub, enabling Pages for the repository and verifying the live URL. The repository does not contain an automatic deployment workflow and nothing is pushed automatically.
 
 ## Demo walkthrough
 
@@ -75,7 +95,7 @@ npm run test:e2e
 npm test
 ```
 
-Run `npx playwright install chromium` once before using the Playwright tests. `npm test` runs all unit tests and all end-to-end specs covering the website marketplace, customer app, business publishing, shared-data journeys, PWA manifest/offline support and axe accessibility checks.
+Run `npx playwright install chromium` once before using the Playwright tests. `npm test` runs all unit tests and all end-to-end specs covering the website marketplace, customer app, business publishing, shared-data journeys, PWA manifest/offline support, GitHub Pages `/lastbite/` subpath deployment and axe accessibility checks.
 
 ## Photography and fonts
 
@@ -92,7 +112,7 @@ data/                    read-only seed JSON
 images/editorial/        8 local editorial photographs
 images/listings/         11 local listing photographs
 vendor/                  local QR browser bundle and licence
-scripts/                 zero-dependency local static server
+scripts/                 zero-dependency local static server with optional BASE_PATH
 tests/unit/              Node test runner checks
 tests/e2e/               Playwright journeys, flows and accessibility checks
 docs/                    build pack, image credits, design record and plan

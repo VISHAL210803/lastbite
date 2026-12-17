@@ -13,6 +13,7 @@ const LOAD_ERROR_MESSAGE =
   "We couldn't load the LastBite prototype data. Run the site through the local development server and refresh.";
 const UNAVAILABLE_MESSAGE = 'That listing is no longer available.';
 const SPLASH_DURATION_MS = 1200;
+const SITE_BASE_PATH = new URL('../', document.baseURI).pathname;
 
 const state = {
   screen: 'splash',
@@ -115,17 +116,21 @@ function goTo(screen, patch = {}) {
       html = renderSplash();
       break;
     case 'browse':
-      html = renderBrowse(store.getListings(), state.browseNotice);
+      html = renderBrowse(store.getListings(), state.browseNotice, SITE_BASE_PATH);
       break;
     case 'item':
-      html = renderItem(store.getListing(state.listingId));
+      html = renderItem(store.getListing(state.listingId), SITE_BASE_PATH);
       break;
     case 'pay':
-      html = renderPay(store.getListing(state.listingId), state.payError);
+      html = renderPay(store.getListing(state.listingId), state.payError, SITE_BASE_PATH);
       break;
     case 'qr': {
       const order = store.getOrder(state.orderCode);
-      html = renderQr(order, order ? store.getListing(order.listingId) : null);
+      html = renderQr(
+        order,
+        order ? store.getListing(order.listingId) : null,
+        SITE_BASE_PATH,
+      );
       break;
     }
     case 'business':
@@ -137,7 +142,7 @@ function goTo(screen, patch = {}) {
       break;
     default:
       state.screen = 'browse';
-      html = renderBrowse(store.getListings(), state.browseNotice);
+      html = renderBrowse(store.getListings(), state.browseNotice, SITE_BASE_PATH);
       break;
   }
 
@@ -297,8 +302,9 @@ async function init() {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
+  const scope = new URL('./', document.baseURI);
   navigator.serviceWorker
-    .register(new URL('./sw.js', document.baseURI))
+    .register(new URL('sw.js', scope), { scope: scope.href })
     .catch(() => {});
 }
 

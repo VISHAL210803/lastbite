@@ -29,6 +29,14 @@ function isInside(root, target) {
   );
 }
 
+function normalizeBasePath(value) {
+  if (typeof value !== 'string') return '/';
+  const trimmed = value.trim();
+  if (trimmed === '' || trimmed === '/') return '/';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
 function sendText(res, status, message, method = 'GET', extraHeaders = {}) {
   const body = Buffer.from(message, 'utf8');
   res.writeHead(status, {
@@ -93,8 +101,9 @@ async function resolveFile(realRoot, segments) {
   return { filePath: realTarget };
 }
 
-export function createStaticServer(rootDir) {
+export function createStaticServer(rootDir, options = {}) {
   const realRoot = realpathSync(rootDir);
+  const basePath = normalizeBasePath(options?.basePath);
 
   return http.createServer(async (req, res) => {
     try {
@@ -123,7 +132,26 @@ export function createStaticServer(rootDir) {
         return;
       }
 
-      const segments = decoded.split('/').filter((segment) => segment !== '');
+      let relativePath = decoded;
+      if (basePath !== '/') {
+        const baseWithoutTrailingSlash = basePath.slice(0, -1);
+        if (decoded === baseWithoutTrailingSlash) {
+          const query = rawUrl.slice(rawPath.length);
+          res.writeHead(302, {
+            Location: `${basePath}${query}`,
+            'Cache-Control': 'no-store',
+          });
+          res.end();
+          return;
+        }
+        if (!decoded.startsWith(basePath)) {
+          sendText(res, 404, 'Not Found', method);
+          return;
+        }
+        relativePath = `/${decoded.slice(basePath.length)}`;
+      }
+
+      const segments = relativePath.split('/').filter((segment) => segment !== '');
       const resolved = await resolveFile(realRoot, segments);
       if (!resolved) {
         sendText(res, 404, 'Not Found', method);
@@ -162,7 +190,8 @@ const isMain =
 if (isMain) {
   const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const port = Number(process.env.PORT) || 4173;
-  const server = createStaticServer(projectRoot);
+  const basePath = normalizeBasePath(process.env.BASE_PATH || '/');
+  const server = createStaticServer(projectRoot, { basePath });
 
   server.on('error', (error) => {
     if (error.code === 'EADDRINUSE') {
@@ -177,6 +206,6 @@ if (isMain) {
 
   server.listen(port, '127.0.0.1', () => {
     const address = server.address();
-    console.log(`LastBite prototype running at http://127.0.0.1:${address.port}`);
+    console.log(`LastBite prototype running at http://127.0.0.1:${address.port}${basePath}`);
   });
 }

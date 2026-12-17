@@ -2,6 +2,7 @@ import { createStore, loadSeedData, STORAGE_KEY } from "./app/store.js";
 import { formatDistance, formatMoney, formatTime } from "./app/format.js";
 import { getListingImage } from "./listing-media.js";
 
+const SITE_BASE_PATH = new URL("./", document.baseURI).pathname;
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.getElementById("primary-nav");
 
@@ -61,7 +62,7 @@ function buildListingCard(listing, { testId, imageLoading }) {
   media.className = "listing-card-media";
 
   const image = document.createElement("img");
-  const imageData = getListingImage(listing);
+  const imageData = getListingImage(listing, SITE_BASE_PATH);
   image.src = imageData.src;
   image.alt = "";
   image.width = imageData.width;

@@ -15,11 +15,15 @@ export function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-function renderListingPhoto(imageListing, { itemName, businessName, className, loading = '' }) {
-  const image = getListingImage(imageListing);
+function renderListingPhoto(
+  imageListing,
+  { itemName, businessName, className, loading = '', basePath = '/' },
+) {
+  const image = getListingImage(imageListing, basePath);
+  const fallback = getListingImage({ id: '', itemName: '', businessType: '' }, basePath);
   const alt = `${itemName} from ${businessName}`;
   const loadingAttribute = loading ? ` loading="${loading}"` : '';
-  return `<img class="${className}" src="${escapeHtml(image.src)}" width="${image.width}" height="${image.height}" alt="${escapeHtml(alt)}"${loadingAttribute} decoding="async" data-fallback="/images/listings/assorted-bread-box.jpg" />`;
+  return `<img class="${className}" src="${escapeHtml(image.src)}" width="${image.width}" height="${image.height}" alt="${escapeHtml(alt)}"${loadingAttribute} decoding="async" data-fallback="${escapeHtml(fallback.src)}" />`;
 }
 
 /**
@@ -41,7 +45,7 @@ export function renderSplash() {
  * @param {string} [notice]
  * @returns {string}
  */
-export function renderBrowse(listings, notice = '') {
+export function renderBrowse(listings, notice = '', basePath = '/') {
   const noticeMarkup =
     notice.length > 0
       ? `<p role="alert" class="form-alert browse-notice">${escapeHtml(notice)}</p>`
@@ -61,6 +65,7 @@ export function renderBrowse(listings, notice = '') {
             businessName: listing.businessName,
             className: 'listing-card__image',
             loading: 'lazy',
+            basePath,
           })}
           <span class="listing-card__item">${escapeHtml(listing.itemName)}</span>
           <span class="listing-card__business">${escapeHtml(listing.businessName)}</span>
@@ -90,7 +95,7 @@ export function renderBrowse(listings, notice = '') {
  * @param {import('./store.js').ListingView} listing
  * @returns {string}
  */
-export function renderItem(listing) {
+export function renderItem(listing, basePath = '/') {
   return `
     <section class="screen">
       <button type="button" class="back-button" data-action="show-browse">Back to browse</button>
@@ -99,6 +104,7 @@ export function renderItem(listing) {
         itemName: listing.itemName,
         businessName: listing.businessName,
         className: 'item-photo',
+        basePath,
       })}
       <div class="detail-card">
         <p class="detail-business">${escapeHtml(listing.businessName)}</p>
@@ -117,7 +123,7 @@ export function renderItem(listing) {
  * @param {string} [error]
  * @returns {string}
  */
-export function renderPay(listing, error = '') {
+export function renderPay(listing, error = '', basePath = '/') {
   const errorMarkup =
     error.length > 0 ? `<p role="alert" class="form-alert">${escapeHtml(error)}</p>` : '';
 
@@ -130,6 +136,7 @@ export function renderPay(listing, error = '') {
         itemName: listing.itemName,
         businessName: listing.businessName,
         className: 'pay-thumb',
+        basePath,
       })}
       <dl class="pay-summary">
         <div class="summary-row">
@@ -163,7 +170,7 @@ export function renderPay(listing, error = '') {
  * @param {import('./store.js').ListingView | null} [listing]
  * @returns {string}
  */
-export function renderQr(order, listing = null) {
+export function renderQr(order, listing = null, basePath = '/') {
   const escapedCode = escapeHtml(order.orderCode);
   const imageListing =
     listing ?? { id: order.listingId, itemName: order.itemName, businessType: '' };
@@ -175,6 +182,7 @@ export function renderQr(order, listing = null) {
           itemName: order.itemName,
           businessName: order.businessName,
           className: 'qr-thumb',
+          basePath,
         })}
         <div class="qr-item-meta">
           <p class="qr-item-name">${escapeHtml(order.itemName)}</p>

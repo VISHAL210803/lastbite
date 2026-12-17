@@ -93,12 +93,14 @@ test('exposes an installable, local-only web app manifest with app icons', async
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('application/manifest+json');
   const manifest = await response.json();
+  const manifestUrl = response.url();
 
   expect(manifest.name).toBe('LastBite Prototype');
   expect(manifest.short_name).toBe('LastBite');
   expect(manifest.description).toContain('Student prototype');
-  expect(manifest.start_url).toBe('/app/');
-  expect(manifest.scope).toBe('/app/');
+  expect(new URL(manifest.start_url, manifestUrl).pathname).toBe('/app/');
+  expect(new URL(manifest.scope, manifestUrl).pathname).toBe('/app/');
+  expect(new URL(manifest.id, manifestUrl).pathname).toBe('/app/');
   expect(manifest.display).toBe('standalone');
   expect(manifest.theme_color).toBe('#1B4D2B');
   expect(manifest.background_color).toBe('#FBF1DA');
@@ -109,13 +111,14 @@ test('exposes an installable, local-only web app manifest with app icons', async
   expect(manifest.icons.some((icon) => icon.purpose === 'maskable')).toBe(true);
 
   for (const icon of manifest.icons) {
-    expect(icon.src).toMatch(/^\/app\/icons\//);
+    const iconPath = new URL(icon.src, manifestUrl).pathname;
+    expect(iconPath).toMatch(/^\/app\/icons\//);
     expect(icon.type).toBe('image/png');
-    const iconResponse = await request.get(icon.src);
-    expect(iconResponse.status(), icon.src).toBe(200);
+    const iconResponse = await request.get(iconPath);
+    expect(iconResponse.status(), iconPath).toBe(200);
     expect(iconResponse.headers()['content-type']).toContain('image/png');
     const [width, height] = icon.sizes.split('x').map(Number);
-    expect(await getImageDimensions(page, `${APP_ORIGIN}${icon.src}`)).toEqual({
+    expect(await getImageDimensions(page, `${APP_ORIGIN}${iconPath}`)).toEqual({
       width,
       height,
     });

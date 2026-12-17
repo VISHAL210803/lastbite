@@ -39,12 +39,20 @@ const BUSINESS_TYPE_IMAGES = {
 
 const FALLBACK_IMAGE = 'assorted-bread-box.jpg';
 
+function normalizeBasePath(basePath) {
+  if (typeof basePath !== 'string' || basePath.trim() === '') return '/';
+  const trimmed = basePath.trim();
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
 /**
  * Resolve a listing to its local thumbnail asset.
  * @param {Pick<import('./app/store.js').ListingView, 'id' | 'itemName' | 'businessType'>} listing
+ * @param {string} [basePath]
  * @returns {{ src: string, width: number, height: number }}
  */
-export function getListingImage(listing) {
+export function getListingImage(listing, basePath = '/') {
   const id = typeof listing?.id === 'string' ? listing.id : '';
   const itemName = typeof listing?.itemName === 'string' ? listing.itemName.toLowerCase() : '';
   const businessType = typeof listing?.businessType === 'string' ? listing.businessType : '';
@@ -64,7 +72,7 @@ export function getListingImage(listing) {
   }
 
   return {
-    src: `/images/listings/${file}`,
+    src: `${normalizeBasePath(basePath)}images/listings/${file}`,
     width: LISTING_IMAGE_WIDTH,
     height: LISTING_IMAGE_HEIGHT,
   };

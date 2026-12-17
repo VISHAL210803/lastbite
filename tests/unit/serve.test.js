@@ -13,17 +13,24 @@ let port;
 let linkName = 'escape-link';
 let linkError = null;
 
-function request(pathname, method = 'GET') {
+function requestAt(targetPort, pathname, method = 'GET') {
   return new Promise((resolve, reject) => {
-    const req = http.request({ host: '127.0.0.1', port, path: pathname, method }, (res) => {
-      let body = '';
-      res.setEncoding('utf8');
-      res.on('data', (chunk) => { body += chunk; });
-      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body }));
-    });
+    const req = http.request(
+      { host: '127.0.0.1', port: targetPort, path: pathname, method },
+      (res) => {
+        let body = '';
+        res.setEncoding('utf8');
+        res.on('data', (chunk) => { body += chunk; });
+        res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body }));
+      },
+    );
     req.on('error', reject);
     req.end();
   });
+}
+
+function request(pathname, method = 'GET') {
+  return requestAt(port, pathname, method);
 }
 
 before(async () => {
@@ -106,6 +113,50 @@ test('GET /app/site.webmanifest serves a web app manifest', async () => {
 test('GET /missing.txt returns 404', async () => {
   const res = await request('/missing.txt');
   assert.equal(res.status, 404);
+});
+
+test('a configurable base path mounts the site only under that prefix', async () => {
+  const mountedServer = createStaticServer(siteDir, { basePath: '/lastbite/' });
+  await new Promise((resolve, reject) => {
+    mountedServer.once('error', reject);
+    mountedServer.listen(0, '127.0.0.1', resolve);
+  });
+  const mountedPort = mountedServer.address().port;
+
+  try {
+    let res = await requestAt(mountedPort, '/lastbite/');
+    assert.equal(res.status, 200);
+    assert.match(res.headers['content-type'], /^text\/html/);
+    assert.equal(res.body, '<!doctype html><title>root</title>ROOT_INDEX');
+
+    res = await requestAt(mountedPort, '/lastbite/app/');
+    assert.equal(res.status, 200);
+    assert.equal(res.body, '<!doctype html><title>app</title>APP_INDEX');
+
+    res = await requestAt(mountedPort, '/lastbite/app/site.webmanifest');
+    assert.equal(res.status, 200);
+    assert.match(res.headers['content-type'], /^application\/manifest\+json/);
+
+    res = await requestAt(mountedPort, '/lastbite/data/sample.json');
+    assert.equal(res.status, 200);
+    assert.match(res.headers['content-type'], /^application\/json/);
+
+    res = await requestAt(mountedPort, '/lastbite');
+    assert.equal(res.status, 302);
+    assert.equal(res.headers.location, '/lastbite/');
+
+    res = await requestAt(mountedPort, '/');
+    assert.equal(res.status, 404);
+
+    res = await requestAt(mountedPort, '/app/');
+    assert.equal(res.status, 404);
+
+    res = await requestAt(mountedPort, '/lastbite/..%2f..%2fsecret.txt');
+    assert.ok([400, 404].includes(res.status));
+    assert.ok(!res.body.includes('TOP_SECRET_OUTSIDE_ROOT'));
+  } finally {
+    await new Promise((resolve) => mountedServer.close(resolve));
+  }
 });
 
 test('POST / returns 405 with an Allow header', async () => {

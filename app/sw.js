@@ -1,43 +1,47 @@
-const CACHE_NAME = 'lastbite-app-v1';
+const CACHE_NAME = 'lastbite-app-v2';
 const CACHE_PREFIX = 'lastbite-app-';
-const APP_SHELL_URL = '/app/index.html';
+const APP_SCOPE_URL = new URL('./', self.location.href);
+const SITE_ROOT_URL = new URL('../', APP_SCOPE_URL.href);
+const APP_SHELL_URL = new URL('app/index.html', SITE_ROOT_URL).href;
 
-const PRECACHE_URLS = [
-  '/app/',
-  APP_SHELL_URL,
-  '/app/manifest.webmanifest',
-  '/app/icons/icon-192.png',
-  '/app/icons/icon-512.png',
-  '/app/icons/icon-maskable-512.png',
-  '/app/icons/apple-touch-icon.png',
-  '/css/fonts.css',
-  '/css/tokens.css',
-  '/css/app.css',
-  '/fonts/anton-latin-400-normal.woff2',
-  '/fonts/poppins-latin-400-normal.woff2',
-  '/fonts/poppins-latin-500-normal.woff2',
-  '/fonts/poppins-latin-600-normal.woff2',
-  '/fonts/poppins-latin-700-normal.woff2',
-  '/js/app/app.js',
-  '/js/app/store.js',
-  '/js/app/screens.js',
-  '/js/app/format.js',
-  '/js/listing-media.js',
-  '/vendor/qrcode.min.js',
-  '/data/businesses.json',
-  '/data/listings.json',
-  '/images/listings/assorted-bread-box.jpg',
-  '/images/listings/cream-cheese-buns.jpg',
-  '/images/listings/chicken-pesto-sandwich.jpg',
-  '/images/listings/slice-of-cake.jpg',
-  '/images/listings/nasi-lemak-ayam.jpg',
-  '/images/listings/mee-goreng.jpg',
-  '/images/listings/pastry-box.jpg',
-  '/images/listings/student-set-meal.jpg',
-  '/images/listings/nasi-campur.jpg',
-  '/images/listings/aglio-olio-pasta.jpg',
-  '/images/listings/assorted-kuih.jpg',
+const PRECACHE_PATHS = [
+  'app/',
+  'app/index.html',
+  'app/manifest.webmanifest',
+  'app/icons/icon-192.png',
+  'app/icons/icon-512.png',
+  'app/icons/icon-maskable-512.png',
+  'app/icons/apple-touch-icon.png',
+  'css/fonts.css',
+  'css/tokens.css',
+  'css/app.css',
+  'fonts/anton-latin-400-normal.woff2',
+  'fonts/poppins-latin-400-normal.woff2',
+  'fonts/poppins-latin-500-normal.woff2',
+  'fonts/poppins-latin-600-normal.woff2',
+  'fonts/poppins-latin-700-normal.woff2',
+  'js/app/app.js',
+  'js/app/store.js',
+  'js/app/screens.js',
+  'js/app/format.js',
+  'js/listing-media.js',
+  'vendor/qrcode.min.js',
+  'data/businesses.json',
+  'data/listings.json',
+  'images/listings/assorted-bread-box.jpg',
+  'images/listings/cream-cheese-buns.jpg',
+  'images/listings/chicken-pesto-sandwich.jpg',
+  'images/listings/slice-of-cake.jpg',
+  'images/listings/nasi-lemak-ayam.jpg',
+  'images/listings/mee-goreng.jpg',
+  'images/listings/pastry-box.jpg',
+  'images/listings/student-set-meal.jpg',
+  'images/listings/nasi-campur.jpg',
+  'images/listings/aglio-olio-pasta.jpg',
+  'images/listings/assorted-kuih.jpg',
 ];
+
+const PRECACHE_URLS = PRECACHE_PATHS.map((assetPath) => new URL(assetPath, SITE_ROOT_URL).href);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -82,7 +86,10 @@ self.addEventListener('fetch', (event) => {
       try {
         return await fetch(request);
       } catch (error) {
-        if (request.mode === 'navigate' && url.pathname.startsWith('/app/')) {
+        if (
+          request.mode === 'navigate' &&
+          url.pathname.startsWith(APP_SCOPE_URL.pathname)
+        ) {
           const appShell = await caches.match(APP_SHELL_URL);
           if (appShell) return appShell;
         }

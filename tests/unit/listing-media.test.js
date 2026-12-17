@@ -36,6 +36,22 @@ test('exports the shared listing image dimensions', () => {
   assert.equal(LISTING_IMAGE_HEIGHT, 400);
 });
 
+test('prefixes listing image paths with a configurable base path', () => {
+  const listing = { id: 'l3', itemName: 'Chicken pesto sandwich', businessType: 'Cafe' };
+  assert.deepEqual(getListingImage(listing, '/lastbite/'), {
+    src: '/lastbite/images/listings/chicken-pesto-sandwich.jpg',
+    width: 640,
+    height: 400,
+  });
+  assert.deepEqual(getListingImage(listing, '/lastbite'), {
+    src: '/lastbite/images/listings/chicken-pesto-sandwich.jpg',
+    width: 640,
+    height: 400,
+  });
+  assert.deepEqual(getListingImage(listing, '/'), expectedResult('chicken-pesto-sandwich.jpg'));
+  assert.deepEqual(getListingImage(listing, ''), expectedResult('chicken-pesto-sandwich.jpg'));
+});
+
 test('maps each seed ID to its own local listing image', () => {
   for (const [id, file] of Object.entries(expectedSeedFiles)) {
     assert.deepEqual(
