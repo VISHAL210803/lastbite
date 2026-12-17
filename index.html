@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1B4D2B">
+    <meta
+      name="description"
+      content="LastBite is a mobile platform that connects food businesses with customers by offering unsold surplus food at discounted prices before closing time."
+    >
+    <title>LastBite | Good Food. Less Waste.</title>
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="js/site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="#home" aria-label="LastBite home">
+          LastBite<span class="wordmark-dot" aria-hidden="true">.</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="primary-nav"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle-label">Menu</span>
+          <span class="menu-toggle-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+          <a href="#home">Home</a>
+          <a href="#business-idea">Business idea</a>
+          <a href="#problem">The problem</a>
+          <a href="#solution">Our solution</a>
+          <a href="#who-for">Who is it for?</a>
+          <a href="#usp">Unique selling proposition</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#resources">Key resources required</a>
+          <a href="#references">Research and references</a>
+          <a href="#about">About this project</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="home" class="hero section-cream" aria-labelledby="home-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-brand">LastBite</span>
+              <span class="eyebrow-sep" aria-hidden="true"></span>
+              <span>Good Food. Less Waste.</span>
+            </p>
+
+            <h1 id="home-title" class="hero-title">
+              <span class="hero-title-line">Good food shouldn't go to waste.</span>
+              <span class="hero-title-line hero-title-line-accent">Good food finds a new home.</span>
+            </h1>
+
+            <ul class="hero-words" aria-label="LastBite in three words">
+              <li>
+                <span class="word-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M4 10h16l-1.5 9h-13L4 10Z"/>
+                    <path d="M8 10c0-2.2 1.5-4 4-4s4 1.8 4 4"/>
+                    <path d="M9.5 13.5v2.5M14.5 13.5v2.5"/>
+                  </svg>
+                </span>
+                <span>Surplus food</span>
+              </li>
+              <li>
+                <span class="word-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <circle cx="9" cy="8" r="3"/>
+                    <path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/>
+                    <circle cx="17.5" cy="9" r="2.2"/>
+                    <path d="M16 15.5c2.7.4 5 2 5 4.5"/>
+                  </svg>
+                </span>
+                <span>Real people</span>
+              </li>
+              <li>
+                <span class="word-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M12 20v-8"/>
+                    <path d="M12 12c0-4 3-6 7-6 0 4-2 7-7 7Z"/>
+                    <path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/>
+                  </svg>
+                </span>
+                <span>Bigger impact</span>
+              </li>
+            </ul>
+
+            <a class="button button-primary" href="app/index.html">Open the app prototype</a>
+          </div>
+
+          <div class="hero-visual">
+            <figure class="hero-photo-frame">
+              <img
+                src="images/editorial/hero-rescue-spread.jpg"
+                width="1200"
+                height="900"
+                alt="Fresh croissants, pastries and seeded rolls packed together in a brown paper bag."
+                fetchpriority="high"
+                decoding="async"
+              >
+            </figure>
+            <p class="location-pill hero-location">
+              <span class="location-dot" aria-hidden="true"></span>
+              Near MSU Shah Alam
+            </p>
+            <div id="hero-listing-slot" class="hero-listing-slot"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="business-idea" class="section section-white" aria-labelledby="business-idea-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="business-idea-title">Business idea</h2>
+          </header>
+
+          <div class="editorial-split">
+            <figure class="editorial-photo">
+              <img
+                src="images/editorial/bakery-counter-closing.jpg"
+                width="1200"
+                height="900"
+                alt="Warmly lit bakery counter with glass cases of fresh breads and pastries."
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <div class="editorial-body">
+              <p class="lead">
+                LastBite is a mobile platform that connects local businesses (cafes, bakeries and restaurants) with students and the community to sell discounted surplus food before closing time.
+              </p>
+              <blockquote class="pull-quote">
+                <p>Good food deserves a second chance.</p>
+              </blockquote>
+              <ul class="category-tags" aria-label="Business types">
+                <li>
+                  <span class="tag-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M5 9h11v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9Z"/>
+                      <path d="M16 10h2a2 2 0 0 1 0 4h-2"/>
+                      <path d="M8 6c0-1 .8-1.5.8-2.5M12 6c0-1 .8-1.5.8-2.5"/>
+                    </svg>
+                  </span>
+                  Cafes
+                </li>
+                <li>
+                  <span class="tag-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M4 15c1.5-5 5-8 9-8 4 0 6 3 7 8-2-1-4-1.5-6-1.5H10c-2 0-4 .5-6 1.5Z"/>
+                      <path d="M9 11.5 11 14M14 10l1.5 3"/>
+                    </svg>
+                  </span>
+                  Bakeries
+                </li>
+                <li>
+                  <span class="tag-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                      <path d="M7 4v7a2 2 0 0 0 4 0V4M9 11v9"/>
+                      <path d="M16 4c-1.5 2-2 4.5-2 7 0 1.5.8 2.3 2 2.5V20"/>
+                    </svg>
+                  </span>
+                  Restaurants
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="problem" class="section section-forest" aria-labelledby="problem-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="problem-title">The problem</h2>
+          </header>
+
+          <div class="problem-layout">
+            <figure class="problem-photo">
+              <img
+                src="images/editorial/unsold-bread-end-of-day.jpg"
+                width="1200"
+                height="900"
+                alt="Rows of artisan loaves, buns and pastries on wooden bakery shelves."
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <div class="problem-copy">
+              <span class="problem-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M12 20v-8"/>
+                  <path d="M12 12c0-4 3-6 7-6 0 4-2 7-7 7Z"/>
+                  <path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/>
+                </svg>
+              </span>
+              <p class="lead">
+                Every day, tons of edible food is wasted by businesses due to unsold inventory, while students and consumers struggle to find affordable, quality meals. Food waste harms the environment, while good food goes to waste.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="solution" class="section section-cream" aria-labelledby="solution-title">
+        <div class="container">
+          <div class="solution-intro">
+            <div>
+              <header class="section-head">
+                <h2 id="solution-title">Our solution</h2>
+              </header>
+              <p class="lead">
+                LastBite connects food businesses with customers through a simple mobile app. Browse discounted food, place an order, and collect at the store before closing time.
+              </p>
+            </div>
+            <blockquote class="pull-quote solution-quote">
+              <p>Less waste. More meals. Happier communities.</p>
+            </blockquote>
+          </div>
+
+          <div class="marketplace-area">
+            <div class="marketplace-heading">
+              <h3 id="marketplace-title">Marketplace preview</h3>
+              <p class="location-pill">
+                <span class="location-dot" aria-hidden="true"></span>
+                Near MSU Shah Alam
+              </p>
+            </div>
+
+            <div id="marketplace-preview" class="marketplace-preview" data-state="loading" aria-busy="true">
+              <div
+                id="marketplace-filters"
+                class="marketplace-filters"
+                role="group"
+                aria-label="Filter marketplace preview by business type"
+                hidden
+              ></div>
+              <p id="marketplace-status" class="marketplace-status" role="status">Loading marketplace preview…</p>
+              <p id="marketplace-message" class="marketplace-message" role="alert" hidden></p>
+              <ul id="marketplace-list" class="marketplace-grid"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="who-for" class="section section-white" aria-labelledby="who-for-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="who-for-title">Who is it for?</h2>
+          </header>
+
+          <div class="audience-grid">
+            <article class="audience-card">
+              <figure class="audience-media">
+                <img
+                  src="images/editorial/students-sharing-meal.jpg"
+                  width="1200"
+                  height="900"
+                  alt="Overhead view of hands sharing pizza and pasta dishes around a table."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </figure>
+              <div class="audience-body">
+                <h3>University students</h3>
+                <p>good meals that fit a student budget</p>
+              </div>
+            </article>
+
+            <article class="audience-card">
+              <figure class="audience-media">
+                <img
+                  src="images/editorial/budget-takeaway-meal.jpg"
+                  width="1200"
+                  height="900"
+                  alt="Overhead view of open takeaway boxes filled with rice, vegetables and fried sides."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </figure>
+              <div class="audience-body">
+                <h3>Budget-conscious consumers</h3>
+                <p>discounted surplus food before closing time</p>
+              </div>
+            </article>
+
+            <article class="audience-card">
+              <figure class="audience-media">
+                <img
+                  src="images/editorial/local-baker-hands.jpg"
+                  width="1200"
+                  height="900"
+                  alt="Close-up of a baker's hands shaping dough on a wooden board."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </figure>
+              <div class="audience-body">
+                <h3>Local food businesses</h3>
+                <p>cafes, bakeries and restaurants with unsold food at closing time</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="statement-strip">
+            <span class="statement-icons" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M4 10h16l-1.5 9h-13L4 10Z"/>
+                <path d="M8 10c0-2.2 1.5-4 4-4s4 1.8 4 4"/>
+              </svg>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                <path d="M12 20v-8"/>
+                <path d="M12 12c0-4 3-6 7-6 0 4-2 7-7 7Z"/>
+                <path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/>
+              </svg>
+            </span>
+            <p>Supports local businesses, reduces food waste.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="usp" class="section section-forest" aria-labelledby="usp-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="usp-title">Unique selling proposition</h2>
+          </header>
+
+          <ul class="usp-grid">
+            <li class="usp-card">
+              <span class="spot-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M12 21s6-5.2 6-11a6 6 0 0 0-12 0c0 5.8 6 11 6 11Z"/>
+                  <circle cx="12" cy="10" r="2.2"/>
+                </svg>
+              </span>
+              <h3>Real-time, location-based listings</h3>
+            </li>
+            <li class="usp-card">
+              <span class="spot-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M20 12a8 8 0 1 1-2.3-5.6"/>
+                  <path d="M20 4v5h-5"/>
+                  <path d="M12 8v4l2.5 1.5"/>
+                </svg>
+              </span>
+              <h3>Discounted surplus food (safe and fresh)</h3>
+            </li>
+            <li class="usp-card">
+              <span class="spot-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M4 10 5.5 20h13L20 10"/>
+                  <path d="M3 10h18l-2-5H5l-2 5Z"/>
+                  <path d="M9 20v-5h6v5"/>
+                </svg>
+              </span>
+              <h3>Supports local businesses</h3>
+            </li>
+            <li class="usp-card">
+              <span class="spot-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <circle cx="12" cy="12" r="8.5"/>
+                  <path d="M4 12h16M12 3.5c2.5 2.5 3.5 5.4 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.4-3.5-8.5s1-6 3.5-8.5Z"/>
+                </svg>
+              </span>
+              <h3>Reduces food waste and environmental impact</h3>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="section section-cream" aria-labelledby="how-it-works-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="how-it-works-title">How it works</h2>
+            <p class="steps-intro">From unsold food to a happy customer in 5 steps:</p>
+          </header>
+
+          <ol class="steps-list">
+            <li class="step">
+              <span class="step-number" aria-hidden="true">01</span>
+              <span class="step-connector" aria-hidden="true"></span>
+              <div class="step-card">
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M4 10 5.5 20h13L20 10"/>
+                    <path d="M3 10h18l-2-5H5l-2 5Z"/>
+                    <path d="M9 20v-5h6v5"/>
+                  </svg>
+                </span>
+                <h3>Partner with local businesses</h3>
+                <p>cafes, bakeries and restaurants join the app.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-number" aria-hidden="true">02</span>
+              <span class="step-connector" aria-hidden="true"></span>
+              <div class="step-card">
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <rect x="5" y="4" width="14" height="17" rx="2"/>
+                    <path d="M9 4.5h6v3H9zM8.5 11h7M8.5 15h7"/>
+                  </svg>
+                </span>
+                <h3>List surplus food on the app</h3>
+                <p>businesses add unsold items with prices and expiry times.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-number" aria-hidden="true">03</span>
+              <span class="step-connector" aria-hidden="true"></span>
+              <div class="step-card">
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <rect x="7" y="3" width="10" height="18" rx="2"/>
+                    <path d="M10 7h4M10 11h4M10 15h2"/>
+                  </svg>
+                </span>
+                <h3>Customers place orders</h3>
+                <p>browse, pay in the app and get a collection QR code.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-number" aria-hidden="true">04</span>
+              <span class="step-connector" aria-hidden="true"></span>
+              <div class="step-card">
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M5 9h14l-1 10H6L5 9Z"/>
+                    <path d="M9 9a3 3 0 0 1 6 0"/>
+                  </svg>
+                </span>
+                <h3>Collect and enjoy</h3>
+                <p>pick up your food at the store before closing time.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step-number" aria-hidden="true">05</span>
+              <span class="step-connector" aria-hidden="true"></span>
+              <div class="step-card">
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M12 20v-8"/>
+                    <path d="M12 12c0-4 3-6 7-6 0 4-2 7-7 7Z"/>
+                    <path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/>
+                  </svg>
+                </span>
+                <h3>Create impact</h3>
+                <p>less food waste, lower carbon footprint and stronger communities.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="resources" class="section section-white" aria-labelledby="resources-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="resources-title">Key resources required</h2>
+          </header>
+
+          <ul class="resources-grid">
+            <li class="resource-panel">
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <rect x="7" y="3" width="10" height="18" rx="2"/>
+                  <path d="M10 7h4M10 11h4M10 15h2"/>
+                </svg>
+              </span>
+              <h3>Mobile app development <span class="resource-detail">(tech and design)</span></h3>
+            </li>
+            <li class="resource-panel">
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M4 11 5.5 20h13L20 11"/>
+                  <path d="M3 11h18l-2-5H5l-2 5Z"/>
+                  <path d="M9 20v-5h6v5"/>
+                </svg>
+              </span>
+              <h3>Partnerships with food businesses</h3>
+            </li>
+            <li class="resource-panel">
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M4 10v4l12 5V5L4 10Z"/>
+                  <path d="M16 9a3 3 0 0 1 0 6M7 15l1 4h3l-1-3.5"/>
+                </svg>
+              </span>
+              <h3>Marketing and community outreach</h3>
+            </li>
+            <li class="resource-panel">
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                  <path d="M3 8h11v8H3zM14 11h4l3 3v2h-7z"/>
+                  <circle cx="7" cy="18" r="1.6"/>
+                  <circle cx="17" cy="18" r="1.6"/>
+                </svg>
+              </span>
+              <h3>Operations and logistics <span class="resource-detail">(fulfilment support)</span></h3>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="references" class="section section-forest" aria-labelledby="references-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="references-title">Research and references</h2>
+          </header>
+
+          <div class="references-layout">
+            <figure class="references-photo">
+              <img
+                src="images/editorial/market-still-life.jpg"
+                width="1200"
+                height="900"
+                alt="Rustic still life of bread loaves, fresh vegetables, eggs and tableware on a wooden table."
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <ol class="references-list">
+              <li>
+                <span class="reference-number" aria-hidden="true">01</span>
+                <span class="reference-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M6 3h8l4 4v14H6z"/>
+                    <path d="M14 3v4h4M9 12h6M9 16h6"/>
+                  </svg>
+                </span>
+                <p>Arsat et al. (2026). Assessing food waste metrics and interventions in the Malaysian food service industry. Journal of Environmental Management, 404, 129499.</p>
+              </li>
+              <li>
+                <span class="reference-number" aria-hidden="true">02</span>
+                <span class="reference-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M6 3h8l4 4v14H6z"/>
+                    <path d="M14 3v4h4M9 12h6M9 16h6"/>
+                  </svg>
+                </span>
+                <p>Papargyropoulou et al. (2019). Patterns and causes of food waste in the hospitality and food service sector: Food waste prevention insights from Malaysia. Sustainability, 11(21), 6016.</p>
+              </li>
+              <li>
+                <span class="reference-number" aria-hidden="true">03</span>
+                <span class="reference-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M6 3h8l4 4v14H6z"/>
+                    <path d="M14 3v4h4M9 12h6M9 16h6"/>
+                  </svg>
+                </span>
+                <p>D'Cruz (2022). Challenges and management of restaurant waste in Shah Alam. Journal of Management &amp; Science, 20(1), 12.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section section-cream" aria-labelledby="about-title">
+        <div class="container">
+          <header class="section-head">
+            <h2 id="about-title">About this project</h2>
+          </header>
+
+          <div class="about-layout">
+            <figure class="about-photo">
+              <img
+                src="images/editorial/shared-table-bags.jpg"
+                width="1200"
+                height="900"
+                alt="Hands arranging a paper takeaway bag, cups and food containers on a wooden table."
+                loading="lazy"
+                decoding="async"
+              >
+            </figure>
+
+            <div class="about-copy">
+              <p class="lead">
+                Made by Group 6. LastBite is a student business idea for PEC 600 Entrepreneurial Skills class. It is not a real app yet but the problem it tackles is.
+              </p>
+              <p class="thanks">Thanks for following our idea!</p>
+              <aside class="about-card" aria-label="Project details">
+                <p class="about-card-group">Group 6</p>
+                <p class="about-card-course">PEC 600 Entrepreneurial Skills</p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a class="wordmark wordmark-footer" href="#home" aria-label="LastBite home">
+            LastBite<span class="wordmark-dot" aria-hidden="true">.</span>
+          </a>
+          <p class="footer-tagline">Good Food. Less Waste.</p>
+        </div>
+        <p class="prototype-badge">Prototype</p>
+      </div>
+    </footer>
+  </body>
+</html>

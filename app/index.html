@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LastBite Prototype</title>
+    <meta name="theme-color" content="#1B4D2B" />
+    <meta
+      name="description"
+      content="LastBite student prototype: discounted surplus food near MSU Shah Alam."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../css/fonts.css" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/app.css" />
+  </head>
+  <body class="app-page">
+    <div id="app" class="app-frame">
+      <header class="app-bar">
+        <span class="wordmark">LastBite</span>
+        <span class="prototype-badge">Prototype</span>
+        <div id="role-switch" class="role-switch" hidden>
+          <button type="button" class="role-tab" data-action="show-browse" aria-pressed="false">
+            Customer
+          </button>
+          <button type="button" class="role-tab" data-action="show-business" aria-pressed="false">
+            Business
+          </button>
+        </div>
+      </header>
+      <main id="screen-root" class="screen-root" aria-live="off"></main>
+    </div>
+    <script src="../vendor/qrcode.min.js"></script>
+    <script type="module" src="../js/app/app.js"></script>
+  </body>
+</html>
