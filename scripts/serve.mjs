@@ -37,6 +37,27 @@ function normalizeBasePath(value) {
   return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
 }
 
+const BLOCKED_ROOT_ENTRIES = new Set([
+  'blob-report',
+  'docs',
+  'node_modules',
+  'package-lock.json',
+  'package.json',
+  'playwright-report',
+  'playwright.config.js',
+  'readme.md',
+  'scripts',
+  'test-results',
+  'tests',
+]);
+
+function isBlockedPath(segments) {
+  if (segments.length === 0) return false;
+  if (segments.some((segment) => segment.startsWith('.'))) return true;
+  const rootEntry = segments[0].toLowerCase().replace(/[. ]+$/, '');
+  return BLOCKED_ROOT_ENTRIES.has(rootEntry);
+}
+
 function sendText(res, status, message, method = 'GET', extraHeaders = {}) {
   const body = Buffer.from(message, 'utf8');
   res.writeHead(status, {
@@ -94,11 +115,11 @@ async function resolveFile(realRoot, segments) {
       return null;
     }
     if (!indexStats.isFile()) return null;
-    return { filePath: realIndex };
+    return { filePath: realIndex, isDirectory: true };
   }
 
   if (!targetStats.isFile()) return null;
-  return { filePath: realTarget };
+  return { filePath: realTarget, isDirectory: false };
 }
 
 export function createStaticServer(rootDir, options = {}) {
@@ -152,9 +173,33 @@ export function createStaticServer(rootDir, options = {}) {
       }
 
       const segments = relativePath.split('/').filter((segment) => segment !== '');
+      if (isBlockedPath(segments)) {
+        sendText(res, 404, 'Not Found', method);
+        return;
+      }
+
       const resolved = await resolveFile(realRoot, segments);
       if (!resolved) {
         sendText(res, 404, 'Not Found', method);
+        return;
+      }
+
+      const resolvedSegments = path
+        .relative(realRoot, resolved.filePath)
+        .split(path.sep)
+        .filter((segment) => segment !== '');
+      if (isBlockedPath(resolvedSegments)) {
+        sendText(res, 404, 'Not Found', method);
+        return;
+      }
+
+      if (resolved.isDirectory && !rawPath.endsWith('/')) {
+        const query = rawUrl.slice(rawPath.length);
+        res.writeHead(301, {
+          Location: `${rawPath}/${query}`,
+          'Cache-Control': 'no-store',
+        });
+        res.end();
         return;
       }
 

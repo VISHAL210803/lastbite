@@ -40,12 +40,30 @@ before(async () => {
 
   await mkdir(path.join(siteDir, 'app'), { recursive: true });
   await mkdir(path.join(siteDir, 'data'), { recursive: true });
+  await mkdir(path.join(siteDir, '.git'), { recursive: true });
+  await mkdir(path.join(siteDir, 'node_modules', 'pkg'), { recursive: true });
+  await mkdir(path.join(siteDir, 'scripts'), { recursive: true });
+  await mkdir(path.join(siteDir, 'tests', 'unit'), { recursive: true });
+  await mkdir(path.join(siteDir, 'docs'), { recursive: true });
+  await mkdir(path.join(siteDir, 'playwright-report'), { recursive: true });
   await mkdir(outsideDir, { recursive: true });
 
   await writeFile(path.join(siteDir, 'index.html'), '<!doctype html><title>root</title>ROOT_INDEX');
   await writeFile(path.join(siteDir, 'app', 'index.html'), '<!doctype html><title>app</title>APP_INDEX');
   await writeFile(path.join(siteDir, 'app', 'site.webmanifest'), '{"name":"sample"}');
   await writeFile(path.join(siteDir, 'data', 'sample.json'), '{"ok":true}');
+  await writeFile(path.join(siteDir, '.git', 'config'), 'INTERNAL_FIXTURE git config');
+  await writeFile(path.join(siteDir, '.git', 'HEAD'), 'INTERNAL_FIXTURE git head');
+  await writeFile(path.join(siteDir, '.env'), 'INTERNAL_FIXTURE env');
+  await writeFile(path.join(siteDir, 'package.json'), 'INTERNAL_FIXTURE package');
+  await writeFile(path.join(siteDir, 'package-lock.json'), 'INTERNAL_FIXTURE lock');
+  await writeFile(path.join(siteDir, 'README.md'), 'INTERNAL_FIXTURE readme');
+  await writeFile(path.join(siteDir, 'playwright.config.js'), 'INTERNAL_FIXTURE config');
+  await writeFile(path.join(siteDir, 'node_modules', 'pkg', 'index.js'), 'INTERNAL_FIXTURE module');
+  await writeFile(path.join(siteDir, 'scripts', 'serve.mjs'), 'INTERNAL_FIXTURE script');
+  await writeFile(path.join(siteDir, 'tests', 'unit', 'sample.test.js'), 'INTERNAL_FIXTURE test');
+  await writeFile(path.join(siteDir, 'docs', 'IMAGE_CREDITS.md'), 'INTERNAL_FIXTURE docs');
+  await writeFile(path.join(siteDir, 'playwright-report', 'index.html'), 'INTERNAL_FIXTURE report');
   await writeFile(path.join(outsideDir, 'secret.txt'), 'TOP_SECRET_OUTSIDE_ROOT');
 
   try {
@@ -96,6 +114,16 @@ test('GET /app/ with a query string serves the app index.html', async () => {
   assert.match(res.body, /<title>app<\/title>/);
 });
 
+test('directory URLs without a trailing slash redirect to the canonical slash URL', async () => {
+  let res = await request('/app');
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.location, '/app/');
+
+  res = await request('/app?listing=l1');
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.location, '/app/?listing=l1');
+});
+
 test('GET /data/sample.json serves JSON', async () => {
   const res = await request('/data/sample.json');
   assert.equal(res.status, 200);
@@ -113,6 +141,29 @@ test('GET /app/site.webmanifest serves a web app manifest', async () => {
 test('GET /missing.txt returns 404', async () => {
   const res = await request('/missing.txt');
   assert.equal(res.status, 404);
+});
+
+test('repository-internal files and dotfiles are never served', async () => {
+  const blockedPaths = [
+    '/.git/config',
+    '/.git/HEAD',
+    '/.env',
+    '/package.json',
+    '/package-lock.json',
+    '/README.md',
+    '/playwright.config.js',
+    '/node_modules/pkg/index.js',
+    '/scripts/serve.mjs',
+    '/tests/unit/sample.test.js',
+    '/docs/IMAGE_CREDITS.md',
+    '/playwright-report/index.html',
+  ];
+
+  for (const pathname of blockedPaths) {
+    const res = await request(pathname);
+    assert.ok([403, 404].includes(res.status), `${pathname} returned ${res.status}`);
+    assert.ok(!res.body.includes('INTERNAL_FIXTURE'), `${pathname} leaked internal content`);
+  }
 });
 
 test('a configurable base path mounts the site only under that prefix', async () => {
@@ -144,6 +195,22 @@ test('a configurable base path mounts the site only under that prefix', async ()
     res = await requestAt(mountedPort, '/lastbite');
     assert.equal(res.status, 302);
     assert.equal(res.headers.location, '/lastbite/');
+
+    res = await requestAt(mountedPort, '/lastbite/app');
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.location, '/lastbite/app/');
+
+    res = await requestAt(mountedPort, '/lastbite/app?listing=l1');
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.location, '/lastbite/app/?listing=l1');
+
+    res = await requestAt(mountedPort, '/lastbite/.git/config');
+    assert.equal(res.status, 404);
+    assert.ok(!res.body.includes('INTERNAL_FIXTURE'));
+
+    res = await requestAt(mountedPort, '/lastbite/package.json');
+    assert.equal(res.status, 404);
+    assert.ok(!res.body.includes('INTERNAL_FIXTURE'));
 
     res = await requestAt(mountedPort, '/');
     assert.equal(res.status, 404);
