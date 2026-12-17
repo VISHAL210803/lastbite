@@ -267,7 +267,11 @@ test('renders HTML entered as an item name as text', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Browse' })).toBeVisible();
   const firstCard = page.locator(CARD_SELECTOR).first();
   await expect(firstCard).toContainText('<img src=x onerror="window.__xss=1">');
-  await expect(page.locator('#listing-list img')).toHaveCount(0);
+  await expect(page.locator('#listing-list img')).toHaveCount(12);
+  await expect(page.locator('#listing-list img[src="x"]')).toHaveCount(0);
+  await expect(
+    page.locator('#listing-list img:not([src^="/images/listings/"])'),
+  ).toHaveCount(0);
   expect(await page.evaluate(() => window.__xss)).toBeUndefined();
   expect(pageErrors).toEqual([]);
 });

@@ -1,4 +1,5 @@
 import { formatDistance, formatMoney, formatTime } from './format.js';
+import { getListingImage } from '../listing-media.js';
 
 /**
  * Escape text for safe interpolation into HTML text and attribute contexts.
@@ -12,6 +13,13 @@ export function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function renderListingPhoto(imageListing, { itemName, businessName, className, loading = '' }) {
+  const image = getListingImage(imageListing);
+  const alt = `${itemName} from ${businessName}`;
+  const loadingAttribute = loading ? ` loading="${loading}"` : '';
+  return `<img class="${className}" src="${escapeHtml(image.src)}" width="${image.width}" height="${image.height}" alt="${escapeHtml(alt)}"${loadingAttribute} decoding="async" data-fallback="/images/listings/assorted-bread-box.jpg" />`;
 }
 
 /**
@@ -48,6 +56,12 @@ export function renderBrowse(listings, notice = '') {
           data-action="open-item"
           data-id="${escapeHtml(listing.id)}"
         >
+          ${renderListingPhoto(listing, {
+            itemName: listing.itemName,
+            businessName: listing.businessName,
+            className: 'listing-card__image',
+            loading: 'lazy',
+          })}
           <span class="listing-card__item">${escapeHtml(listing.itemName)}</span>
           <span class="listing-card__business">${escapeHtml(listing.businessName)}</span>
           <span class="listing-card__distance">${escapeHtml(formatDistance(listing.distanceM))}</span>
@@ -81,6 +95,11 @@ export function renderItem(listing) {
     <section class="screen">
       <button type="button" class="back-button" data-action="show-browse">Back to browse</button>
       <h1 class="screen-title item-title" tabindex="-1">${escapeHtml(listing.itemName)}</h1>
+      ${renderListingPhoto(listing, {
+        itemName: listing.itemName,
+        businessName: listing.businessName,
+        className: 'item-photo',
+      })}
       <div class="detail-card">
         <p class="detail-business">${escapeHtml(listing.businessName)}</p>
         <p class="detail-distance">${escapeHtml(formatDistance(listing.distanceM))}</p>
@@ -107,6 +126,11 @@ export function renderPay(listing, error = '') {
       <button type="button" class="back-button" data-action="back-to-item">Back to item</button>
       <h1 class="screen-title" tabindex="-1">Pay</h1>
       ${errorMarkup}
+      ${renderListingPhoto(listing, {
+        itemName: listing.itemName,
+        businessName: listing.businessName,
+        className: 'pay-thumb',
+      })}
       <dl class="pay-summary">
         <div class="summary-row">
           <dt>Item</dt>
@@ -136,13 +160,27 @@ export function renderPay(listing, error = '') {
 
 /**
  * @param {import('./store.js').Order} order
+ * @param {import('./store.js').ListingView | null} [listing]
  * @returns {string}
  */
-export function renderQr(order) {
+export function renderQr(order, listing = null) {
   const escapedCode = escapeHtml(order.orderCode);
+  const imageListing =
+    listing ?? { id: order.listingId, itemName: order.itemName, businessType: '' };
   return `
     <section class="screen screen--qr">
       <h1 class="screen-title" tabindex="-1">Collection QR</h1>
+      <div class="qr-item-preview">
+        ${renderListingPhoto(imageListing, {
+          itemName: order.itemName,
+          businessName: order.businessName,
+          className: 'qr-thumb',
+        })}
+        <div class="qr-item-meta">
+          <p class="qr-item-name">${escapeHtml(order.itemName)}</p>
+          <p class="qr-item-business">${escapeHtml(order.businessName)}</p>
+        </div>
+      </div>
       <div class="qr-frame">
         <canvas
           id="qr-canvas"

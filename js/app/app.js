@@ -123,9 +123,11 @@ function goTo(screen, patch = {}) {
     case 'pay':
       html = renderPay(store.getListing(state.listingId), state.payError);
       break;
-    case 'qr':
-      html = renderQr(store.getOrder(state.orderCode));
+    case 'qr': {
+      const order = store.getOrder(state.orderCode);
+      html = renderQr(order, order ? store.getListing(order.listingId) : null);
       break;
+    }
     case 'business':
       html = renderBusinessForm(
         store.getBusinesses(),
@@ -214,6 +216,22 @@ if (appRoot) {
 }
 
 if (screenRoot) {
+  screenRoot.addEventListener(
+    'error',
+    (event) => {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement)) return;
+      const fallback = image.dataset.fallback;
+      if (!fallback) return;
+      if (image.getAttribute('src') !== fallback) {
+        image.src = fallback;
+      } else {
+        image.classList.add('image-missing');
+      }
+    },
+    true,
+  );
+
   screenRoot.addEventListener('submit', (event) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || form.id !== 'listing-form') return;
