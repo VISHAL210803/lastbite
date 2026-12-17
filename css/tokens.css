@@ -1,0 +1,44 @@
+:root {
+  --color-forest: #1B4D2B;
+  --color-orange: #C8501B;
+  --color-cream: #FBF1DA;
+  --color-white: #FFFFFF;
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 6px 6px 0 var(--color-orange);
+  --content-max: 1200px;
+  --header-height: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-forest);
+  background-color: var(--color-cream);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
