@@ -37,6 +37,7 @@ before(async () => {
 
   await writeFile(path.join(siteDir, 'index.html'), '<!doctype html><title>root</title>ROOT_INDEX');
   await writeFile(path.join(siteDir, 'app', 'index.html'), '<!doctype html><title>app</title>APP_INDEX');
+  await writeFile(path.join(siteDir, 'app', 'site.webmanifest'), '{"name":"sample"}');
   await writeFile(path.join(siteDir, 'data', 'sample.json'), '{"ok":true}');
   await writeFile(path.join(outsideDir, 'secret.txt'), 'TOP_SECRET_OUTSIDE_ROOT');
 
@@ -93,6 +94,13 @@ test('GET /data/sample.json serves JSON', async () => {
   assert.equal(res.status, 200);
   assert.match(res.headers['content-type'], /^application\/json/);
   assert.equal(res.body, '{"ok":true}');
+});
+
+test('GET /app/site.webmanifest serves a web app manifest', async () => {
+  const res = await request('/app/site.webmanifest');
+  assert.equal(res.status, 200);
+  assert.match(res.headers['content-type'], /^application\/manifest\+json/);
+  assert.equal(res.body, '{"name":"sample"}');
 });
 
 test('GET /missing.txt returns 404', async () => {

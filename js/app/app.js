@@ -295,4 +295,12 @@ async function init() {
   }, SPLASH_DURATION_MS);
 }
 
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker
+    .register(new URL('./sw.js', document.baseURI))
+    .catch(() => {});
+}
+
 init();
+registerServiceWorker();

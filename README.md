@@ -28,6 +28,14 @@ Set the `PORT` environment variable to use a different port. Load both interface
 
 The app has six views: C1 Splash, C2 Browse, C3 Item details, C4 Pay, C5 Collection QR and B1 List surplus food. The Customer / Business switch is persistent app chrome, not an extra screen.
 
+## Customer app PWA
+
+The customer app at `/app/` is installable as a Progressive Web App when served from `http://127.0.0.1:4173/app/` in a supported browser. Its manifest is `/app/manifest.webmanifest`, its icons are local under `app/icons/`, and its service worker at `/app/sw.js` is scoped to `/app/` only.
+
+After one successful online visit, the app shell, local fonts, styles, scripts, QR library, seed JSON, icons and 11 listing photos are cached for offline use. The customer flow (Browse → Item details → Pay → Collection QR) works offline, and the Business tab continues to use the same local store; custom listings and orders remain limited to `localStorage` for that browser profile. The website at `/` is not controlled by the app service worker and still needs the local server.
+
+To clear the cached app shell, clear site data or unregister the service worker in browser developer tools; the next online visit rebuilds the cache. When cached app assets change, bump `CACHE_NAME` in `app/sw.js`.
+
 ## Demo walkthrough
 
 1. **Customer on the website:** Open `/`, browse or filter the live marketplace preview, and click a listing. The app opens on its item details; choose **Place order**, review the simulated payment, choose **Pay now**, and show the collection QR code.
@@ -67,7 +75,7 @@ npm run test:e2e
 npm test
 ```
 
-Run `npx playwright install chromium` once before using the Playwright tests. `npm test` runs all unit tests and all end-to-end specs covering the website marketplace, customer app, business publishing, shared-data journeys and axe accessibility checks.
+Run `npx playwright install chromium` once before using the Playwright tests. `npm test` runs all unit tests and all end-to-end specs covering the website marketplace, customer app, business publishing, shared-data journeys, PWA manifest/offline support and axe accessibility checks.
 
 ## Photography and fonts
 
@@ -77,7 +85,7 @@ All photographs are stored locally under `images/editorial/` and `images/listing
 
 ```text
 index.html               redesigned website
-app/                     app shell (app/index.html)
+app/                     app shell, web app manifest, service worker and local app icons
 css/                     shared tokens, local fonts, website and app styles
 js/                      site controller, listing media mapping and app modules
 data/                    read-only seed JSON
@@ -94,5 +102,6 @@ docs/                    build pack, image credits, design record and plan
 
 - No real accounts, backend, database, payments, live GPS or live inventory counts.
 - “Real-time” is supplied concept copy; collect-before/expiry times are not compared with the current clock and expired times are not rejected.
+- Offline PWA support is available after the first successful online visit and is stored per browser profile; clearing site data removes both the cache and local prototype data. The website itself is not cached for offline use.
 - Search, sorting and category filters are not in the app; the website marketplace preview provides category filters, while the app lists custom listings first and seed listings in order.
 - The owner-approved design record and implementation plan are under `docs/superpowers/`. `docs/LASTBITE_BUILD_PACK.md` remains the unchanged source of requirements.
