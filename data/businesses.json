@@ -1,0 +1,10 @@
+[
+  { "id": 1, "name": "Roti Rimba Bakery", "type": "Bakery", "distanceM": 350, "closesAt": "20:00" },
+  { "id": 2, "name": "Kedai Kopi Senja", "type": "Cafe", "distanceM": 600, "closesAt": "21:00" },
+  { "id": 3, "name": "Warung Mak Teh", "type": "Restaurant", "distanceM": 450, "closesAt": "21:30" },
+  { "id": 4, "name": "Pondok Pastri", "type": "Bakery", "distanceM": 900, "closesAt": "19:00" },
+  { "id": 5, "name": "Sudut Siswa Cafe", "type": "Cafe", "distanceM": 200, "closesAt": "18:00" },
+  { "id": 6, "name": "Dapur Nusa", "type": "Restaurant", "distanceM": 750, "closesAt": "20:30" },
+  { "id": 7, "name": "Bistro Bayu", "type": "Restaurant", "distanceM": 1200, "closesAt": "22:00" },
+  { "id": 8, "name": "Kuih Kita", "type": "Bakery", "distanceM": 500, "closesAt": "18:30" }
+]

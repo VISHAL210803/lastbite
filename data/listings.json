@@ -1,0 +1,13 @@
+[
+  { "id": "l1", "businessId": 1, "itemName": "Assorted bread box", "originalPriceSen": 1200, "priceSen": 500, "collectBefore": "20:00" },
+  { "id": "l2", "businessId": 1, "itemName": "Cream cheese bun x2", "originalPriceSen": 800, "priceSen": 350, "collectBefore": "20:00" },
+  { "id": "l3", "businessId": 2, "itemName": "Chicken pesto sandwich", "originalPriceSen": 1300, "priceSen": 600, "collectBefore": "21:00" },
+  { "id": "l4", "businessId": 2, "itemName": "Slice of cake", "originalPriceSen": 1100, "priceSen": 450, "collectBefore": "21:00" },
+  { "id": "l5", "businessId": 3, "itemName": "Nasi lemak ayam set", "originalPriceSen": 950, "priceSen": 500, "collectBefore": "21:30" },
+  { "id": "l6", "businessId": 3, "itemName": "Mee goreng", "originalPriceSen": 700, "priceSen": 350, "collectBefore": "21:30" },
+  { "id": "l7", "businessId": 4, "itemName": "Pastry box", "originalPriceSen": 1400, "priceSen": 600, "collectBefore": "19:00" },
+  { "id": "l8", "businessId": 5, "itemName": "Student set meal", "originalPriceSen": 1000, "priceSen": 500, "collectBefore": "18:00" },
+  { "id": "l9", "businessId": 6, "itemName": "Nasi campur", "originalPriceSen": 850, "priceSen": 450, "collectBefore": "20:30" },
+  { "id": "l10", "businessId": 7, "itemName": "Aglio olio pasta", "originalPriceSen": 1600, "priceSen": 700, "collectBefore": "22:00" },
+  { "id": "l11", "businessId": 8, "itemName": "Assorted kuih", "originalPriceSen": 600, "priceSen": 250, "collectBefore": "18:30" }
+]

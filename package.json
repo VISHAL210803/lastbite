@@ -1,0 +1,19 @@
+{
+  "name": "lastbite-prototype",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "qrcode": "^1.5.4"
+  }
+}
